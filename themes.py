@@ -39,27 +39,30 @@ THEMES = {
 
     "💻 Hacker / Terminal": {
         "label": "Hacker / Terminal",
-        "description": "Classic black with neon green — zero distraction.",
-        "--bg-main":            "#0a0a0a",
-        "--bg-sidebar":         "#0d0d0d",
-        "--bg-card":            "rgba(0,255,65,0.04)",
-        "--border-sidebar":     "#1a1a1a",
-        "--border-card":        "rgba(0,255,65,0.15)",
-        "--text-primary":       "#d4f7d4",
-        "--text-secondary":     "#5a8a5a",
-        "--text-quote":         "#7dbf7d",
-        "--accent-primary":     "#00ff41",
-        "--accent-secondary":   "#00cc33",
-        "--accent-panic":       "#00ff41",
-        "--title-grad-start":   "#00ff41",
-        "--title-grad-end":     "#00cc33",
-        "--sidebar-header":     "#00ff41",
-        "--pomo-bg-start":      "#111111",
-        "--pomo-bg-end":        "#0a0a0a",
-        "--pomo-border":        "#1e3a1e",
-        "--pomo-accent":        "#00ff41",
-        "--quote-bar":          "#00cc33",
-        "--quote-bg":           "rgba(0,204,51,0.04)",
+        "description": "Pure black + cyan CRT — the classic Hacker GTK terminal aesthetic.",
+        # colours pulled directly from the Hacker GTK theme screenshot
+        "--bg-main":            "#000000",
+        "--bg-sidebar":         "#000000",
+        "--bg-card":            "#000000",
+        "--border-sidebar":     "#00ccaa",
+        "--border-card":        "#00ffcc",
+        "--text-primary":       "#00ffcc",
+        "--text-secondary":     "#008866",
+        "--text-quote":         "#00ccaa",
+        "--accent-primary":     "#00ffcc",
+        "--accent-secondary":   "#00ccaa",
+        "--accent-panic":       "#00ffcc",
+        "--title-grad-start":   "#00ffcc",
+        "--title-grad-end":     "#00ccaa",
+        "--sidebar-header":     "#00ffcc",
+        "--pomo-bg-start":      "#000000",
+        "--pomo-bg-end":        "#000000",
+        "--pomo-border":        "#00ffcc",
+        "--pomo-accent":        "#00ffcc",
+        "--quote-bar":          "#00ffcc",
+        "--quote-bg":           "rgba(0,255,204,0.04)",
+        # extra flags consumed by get_theme_css
+        "--is-hacker":          "1",
     },
 
     "🧊 Nord / Arctic Frost": {
@@ -117,10 +120,14 @@ def get_theme_css(theme_vars: dict) -> str:
     """
     Converts a theme dict into a full CSS string using CSS custom properties.
     Injects both the :root variables and the themed selectors.
+    For the Hacker theme, appends extra CRT/GTK-specific overrides.
     """
     css_vars = "\n".join(
         f"        {k}: {v};" for k, v in theme_vars.items() if k.startswith("--")
     )
+
+    # Detect hacker theme via its special flag and inject extra overrides
+    hacker_css = _HACKER_EXTRA_CSS if theme_vars.get("--is-hacker") == "1" else ""
 
     return f"""
     <style>
@@ -251,4 +258,156 @@ def get_theme_css(theme_vars: dict) -> str:
             border-bottom-color: var(--accent-primary) !important;
         }}
     </style>
+    {hacker_css}
     """
+
+# ── Hacker GTK extra CSS injected only when that theme is active ──────────────
+_HACKER_EXTRA_CSS = """
+<style>
+    /* ===== HACKER GTK — CRT TERMINAL OVERRIDES ===== */
+
+    /* Force monospace everywhere */
+    html, body, [class*="css"], p, span, div, input, textarea, select, button {{
+        font-family: 'Share Tech Mono', 'Courier New', monospace !important;
+        letter-spacing: 0.03em;
+    }}
+
+    /* Pure black main canvas */
+    .stApp, .main, section.main, .block-container {{
+        background-color: #000000 !important;
+    }}
+
+    /* Sidebar: black bg + glowing cyan right border */
+    div[data-testid="stSidebar"] {{
+        background-color: #000000 !important;
+        border-right: 2px solid #00ffcc !important;
+        box-shadow: 2px 0 12px rgba(0,255,204,0.25) !important;
+    }}
+
+    /* All text cyan */
+    html, body, [class*="css"],
+    div[data-testid="stSidebar"] * {{
+        color: #00ffcc !important;
+    }}
+    .main-subtitle {{ color: #008866 !important; }}
+
+    /* Tabs: monospace + sharp borders */
+    .stTabs [data-baseweb="tab-list"] {{
+        background: #000000 !important;
+        border-bottom: 1px solid #00ffcc !important;
+    }}
+    .stTabs [data-baseweb="tab"] {{
+        color: #008866 !important;
+        border-radius: 0 !important;
+        font-family: 'Share Tech Mono', monospace !important;
+    }}
+    .stTabs [aria-selected="true"] {{
+        color: #00ffcc !important;
+        background: rgba(0,255,204,0.06) !important;
+        border-bottom: 2px solid #00ffcc !important;
+        box-shadow: 0 0 8px rgba(0,255,204,0.4) !important;
+        border-radius: 0 !important;
+    }}
+
+    /* Cards: sharp corners, glowing cyan border */
+    .panic-card {{
+        background: #000000 !important;
+        border: 1px solid #00ffcc !important;
+        border-radius: 0 !important;
+        box-shadow: 0 0 10px rgba(0,255,204,0.3),
+                    inset 0 0 4px rgba(0,255,204,0.05) !important;
+    }}
+
+    /* Quote card */
+    .quote-card {{
+        border-left: 4px solid #00ffcc !important;
+        background: rgba(0,255,204,0.03) !important;
+        border-radius: 0 !important;
+    }}
+
+    /* Input boxes: black bg, cyan border + glow */
+    .stTextInput > div > div > input,
+    .stChatInput textarea,
+    input[type="text"], input[type="password"], textarea {{
+        background-color: #000000 !important;
+        color: #00ffcc !important;
+        border: 1px solid #00ffcc !important;
+        border-radius: 0 !important;
+        box-shadow: 0 0 6px rgba(0,255,204,0.35) !important;
+        caret-color: #00ffcc !important;
+        font-family: 'Share Tech Mono', monospace !important;
+    }}
+    .stTextInput > div > div > input:focus,
+    .stChatInput textarea:focus {{
+        box-shadow: 0 0 14px rgba(0,255,204,0.6) !important;
+        outline: none !important;
+    }}
+
+    /* Selectbox */
+    .stSelectbox > div > div {{
+        background: #000000 !important;
+        border: 1px solid #00ffcc !important;
+        border-radius: 0 !important;
+        color: #00ffcc !important;
+        box-shadow: 0 0 6px rgba(0,255,204,0.2) !important;
+    }}
+
+    /* Buttons: sharp, glowing on hover */
+    .stButton > button {{
+        border-radius: 0 !important;
+        border: 1px solid #00ffcc !important;
+        color: #00ffcc !important;
+        background: #000000 !important;
+        font-family: 'Share Tech Mono', monospace !important;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }}
+    .stButton > button:hover {{
+        background: #00ffcc !important;
+        color: #000000 !important;
+        box-shadow: 0 0 16px rgba(0,255,204,0.7) !important;
+        transform: none !important;
+    }}
+
+    /* Chat bubbles */
+    div[data-testid="stChatMessage"] {{
+        background: #000000 !important;
+        border: 1px solid #003322 !important;
+        border-radius: 0 !important;
+    }}
+    div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {{
+        border-color: #00ffcc !important;
+        box-shadow: 0 0 6px rgba(0,255,204,0.15) !important;
+    }}
+
+    /* Dividers */
+    hr {{
+        border-color: #00ffcc !important;
+        opacity: 0.3 !important;
+    }}
+
+    /* Expanders */
+    details, .streamlit-expanderHeader {{
+        border: 1px solid #00ffcc !important;
+        border-radius: 0 !important;
+        background: #000000 !important;
+    }}
+
+    /* Subtle scanline overlay on main area */
+    .main::before {{
+        content: "";
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: repeating-linear-gradient(
+            0deg,
+            rgba(0,0,0,0.06) 0px,
+            rgba(0,0,0,0.06) 1px,
+            transparent 1px,
+            transparent 3px
+        );
+        pointer-events: none;
+        z-index: 9999;
+    }}
+</style>
+"""
+
