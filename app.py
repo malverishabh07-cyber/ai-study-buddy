@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from study_buddy import GeminiStudyBuddy, STUDY_PERSONAS
 from anti_procrastination import get_random_challenge, get_random_quote, break_down_task_with_ai
 from openai import OpenAI
+from themes import THEMES, get_theme_css
 
 # Load environment variables if present
 load_dotenv()
@@ -17,94 +18,20 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom Styling for modern dark-themed aesthetics and glassmorphism
-st.markdown("""
-<style>
-    /* Google Fonts */
-    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
-    
-    /* Global font override */
-    html, body, [class*="css"] {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    
-    /* Header Gradient Style */
-    .main-title {
-        font-family: 'Outfit', sans-serif;
-        font-size: 2.8rem;
-        font-weight: 700;
-        background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 0.1rem;
-        margin-top: -1rem;
-    }
-    
-    .main-subtitle {
-        color: #94a3b8;
-        font-size: 1.1rem;
-        margin-bottom: 2rem;
-        font-weight: 400;
-    }
+# ---- Theme session state (must be set before CSS injection) ----
+if "selected_theme" not in st.session_state:
+    st.session_state.selected_theme = "🌙 Midnight Slate"
 
-    /* Cards */
-    .panic-card {
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%);
-        border: 1px solid rgba(99, 102, 241, 0.2);
-        padding: 25px;
-        border-radius: 16px;
-        margin-top: 15px;
-        margin-bottom: 15px;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    }
-    
-    .panic-title {
-        color: #818cf8;
-        font-size: 1.4rem;
-        font-weight: 700;
-        margin-bottom: 10px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    
-    .panic-description {
-        color: #f1f5f9;
-        font-size: 1.05rem;
-        line-height: 1.6;
-        margin-bottom: 20px;
-    }
-    
-    .quote-card {
-        border-left: 4px solid #06b6d4;
-        background: rgba(6, 182, 212, 0.05);
-        padding: 15px;
-        border-radius: 0 12px 12px 0;
-        font-style: italic;
-        color: #cbd5e1;
-        margin-top: 15px;
-    }
-
-    /* Floating visual adjustments */
-    div[data-testid="stSidebar"] {
-        background-color: #0f172a;
-        border-right: 1px solid #1e293b;
-    }
-    
-    .stButton>button {
-        border-radius: 8px;
-        transition: all 0.2s ease-in-out;
-    }
-    
-    .stButton>button:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    }
-</style>
-""", unsafe_allow_html=True)
+# Inject dynamic theme CSS immediately after page config
+st.markdown(get_theme_css(THEMES[st.session_state.selected_theme]), unsafe_allow_html=True)
 
 # ----------------- SIDEBAR SETUP -----------------
-st.sidebar.markdown("<h2 style='text-align: center; color: #818cf8; font-family: Outfit; font-weight: 700; font-size: 1.8rem;'>🎓 Study Buddy AI</h2>", unsafe_allow_html=True)
+current_theme = THEMES[st.session_state.selected_theme]
+_header_color = current_theme["--sidebar-header"]
+st.sidebar.markdown(
+    f"<h2 style='text-align:center;color:{_header_color};font-family:Outfit;font-weight:700;font-size:1.8rem;'>🎓 Study Buddy AI</h2>",
+    unsafe_allow_html=True
+)
 st.sidebar.write("---")
 
 # Retrieve API Key from environment or session state
@@ -126,6 +53,24 @@ persona_choice = st.sidebar.selectbox(
     index=0,
     help="Socratic Tutor asks questions to guide you, ELI5 simplifies, Exam Prep quizzes you, Summarizer creates maps."
 )
+
+st.sidebar.write("---")
+
+# ⚙️ SETTINGS — Theme selector
+with st.sidebar.expander("⚙️ Settings", expanded=False):
+    theme_names = list(THEMES.keys())
+    current_idx = theme_names.index(st.session_state.selected_theme)
+    chosen = st.selectbox(
+        "🎨 UI Theme:",
+        theme_names,
+        index=current_idx,
+        help="Switch between study-friendly colour themes."
+    )
+    theme_desc = THEMES[chosen]["description"]
+    st.caption(f"_{theme_desc}_")
+    if chosen != st.session_state.selected_theme:
+        st.session_state.selected_theme = chosen
+        st.rerun()
 
 st.sidebar.write("---")
 
