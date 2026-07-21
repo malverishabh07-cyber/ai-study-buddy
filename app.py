@@ -35,16 +35,34 @@ st.sidebar.markdown(
 )
 st.sidebar.write("---")
 
-# Retrieve API Key from environment or session state
-default_api_key = os.getenv("GEMINI_API_KEY", "")
-api_key = st.sidebar.text_input("🔑 Google Gemini API Key:", value=default_api_key, type="password", help="Enter your Gemini API key from Google AI Studio. Safe, not stored permanently.")
+# Helper to retrieve API key automatically from Streamlit Secrets or Environment
+def get_effective_api_key() -> str:
+    # 1. Check Streamlit Secrets (configured in Streamlit Cloud Secrets)
+    try:
+        if "GEMINI_API_KEY" in st.secrets and st.secrets["GEMINI_API_KEY"]:
+            return str(st.secrets["GEMINI_API_KEY"]).strip()
+    except Exception:
+        pass
+    
+    # 2. Check Environment variable / .env file
+    env_key = os.getenv("GEMINI_API_KEY", "")
+    if env_key:
+        return env_key.strip()
+    
+    # 3. Check custom override from session state if user entered it in settings
+    if "custom_api_key" in st.session_state and st.session_state.custom_api_key:
+        return str(st.session_state.custom_api_key).strip()
+        
+    return ""
+
+api_key = get_effective_api_key()
 
 # Selected Model Selection
 model_choice = st.sidebar.selectbox(
     "🤖 Brain Model:",
-    ["gemini-1.5-flash", "gemini-2.5-flash", "gemini-1.5-pro"],
+    ["gemini-1.5-flash", "gemini-2.0-flash", "gemini-1.5-pro"],
     index=0,
-    help="Select which AI model you'd like to talk to. Flash models are quick; Pro model is extra detailed."
+    help="Select which AI model you'd like to talk to."
 )
 
 # Study Persona Selection
@@ -57,7 +75,7 @@ persona_choice = st.sidebar.selectbox(
 
 st.sidebar.write("---")
 
-# ⚙️ SETTINGS — Theme selector
+# ⚙️ SETTINGS — Theme selector & Optional Custom Key
 with st.sidebar.expander("⚙️ Settings & Customization", expanded=False):
     theme_names = list(THEMES.keys())
     current_idx = theme_names.index(st.session_state.selected_theme)
@@ -71,6 +89,17 @@ with st.sidebar.expander("⚙️ Settings & Customization", expanded=False):
     st.caption(f"_{theme_desc}_")
     if chosen != st.session_state.selected_theme:
         st.session_state.selected_theme = chosen
+        st.rerun()
+
+    st.write("---")
+    custom_key = st.text_input(
+        "🔑 Custom API Key (Optional Override):",
+        value=st.session_state.get("custom_api_key", ""),
+        type="password",
+        help="Leave blank to use the built-in system key automatically."
+    )
+    if custom_key != st.session_state.get("custom_api_key", ""):
+        st.session_state.custom_api_key = custom_key
         st.rerun()
 
 st.sidebar.write("---")

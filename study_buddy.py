@@ -62,7 +62,7 @@ STUDY_PERSONAS = {
 
 class GeminiStudyBuddy:
     def __init__(self, api_key: str, model: str = "gemini-1.5-flash"):
-        self.api_key = api_key
+        self.api_key = api_key.strip() if api_key else ""
         self.model = model
         self.client = OpenAI(
             api_key=self.api_key,
