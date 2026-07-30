@@ -35,8 +35,11 @@ st.sidebar.markdown(
 )
 st.sidebar.write("---")
 
-# Retrieve API Key from environment or session state
-default_api_key = os.getenv("GEMINI_API_KEY", "")
+# Retrieve API Key from Streamlit Secrets, environment, or session state
+try:
+    default_api_key = st.secrets.get("GEMINI_API_KEY", os.getenv("GEMINI_API_KEY", ""))
+except Exception:
+    default_api_key = os.getenv("GEMINI_API_KEY", "")
 api_key = st.sidebar.text_input("🔑 Google Gemini API Key:", value=default_api_key, type="password", help="Enter your Gemini API key from Google AI Studio. Safe, not stored permanently.")
 
 # Selected Model Selection
