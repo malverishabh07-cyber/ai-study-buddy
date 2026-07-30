@@ -60,9 +60,11 @@ STUDY_PERSONAS = {
     )
 }
 
+FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-1.5-flash-latest", "gemini-2.0-flash", "gemini-1.5-pro-latest"]
+
 class GeminiStudyBuddy:
-    def __init__(self, api_key: str, model: str = "gemini-1.5-flash"):
-        self.api_key = api_key.strip() if api_key else ""
+    def __init__(self, api_key: str, model: str = "gemini-2.5-flash"):
+        self.api_key = api_key
         self.model = model
         self.client = OpenAI(
             api_key=self.api_key,
@@ -74,6 +76,7 @@ class GeminiStudyBuddy:
         Sends chat history to Gemini API and yields chunk responses.
         Prepends the system prompt corresponding to the selected study persona.
         Supports multimodal payloads containing text and images.
+        Automatically retries with fallback model aliases if a 404 is encountered.
         """
         system_prompt = STUDY_PERSONAS.get(persona, "You are a supportive, expert AI study coach.")
         
@@ -96,12 +99,29 @@ class GeminiStudyBuddy:
             else:
                 formatted_messages.append({"role": role, "content": str(content)})
         
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=formatted_messages,
-            stream=True
-        )
+        # Try requested model first, then fallback models if 404 occurs
+        models_to_try = [self.model] + [m for m in FALLBACK_MODELS if m != self.model]
         
-        for chunk in response:
-            if chunk.choices and chunk.choices[0].delta.content:
-                yield chunk.choices[0].delta.content
+        last_exception = None
+        for target_model in models_to_try:
+            try:
+                response = self.client.chat.completions.create(
+                    model=target_model,
+                    messages=formatted_messages,
+                    stream=True
+                )
+                
+                for chunk in response:
+                    if chunk.choices and chunk.choices[0].delta.content:
+                        yield chunk.choices[0].delta.content
+                return # Successfully finished streaming
+            except Exception as e:
+                err_msg = str(e).lower()
+                if "404" in err_msg or "not found" in err_msg:
+                    last_exception = e
+                    continue # Try next fallback model
+                else:
+                    raise e
+        
+        if last_exception:
+            raise last_exception
