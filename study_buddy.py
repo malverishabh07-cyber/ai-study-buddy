@@ -60,10 +60,10 @@ STUDY_PERSONAS = {
     )
 }
 
-FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-1.5-flash-latest", "gemini-2.0-flash", "gemini-1.5-pro-latest"]
+FALLBACK_MODELS = ["gemini-1.5-flash", "gemini-1.5-pro", "gemini-2.5-flash"]
 
 class GeminiStudyBuddy:
-    def __init__(self, api_key: str, model: str = "gemini-2.5-flash"):
+    def __init__(self, api_key: str, model: str = "gemini-1.5-flash"):
         self.api_key = api_key
         self.model = model
         self.client = OpenAI(
@@ -99,7 +99,7 @@ class GeminiStudyBuddy:
             else:
                 formatted_messages.append({"role": role, "content": str(content)})
         
-        # Try requested model first, then fallback models if 404 occurs
+        # Filter models list
         models_to_try = [self.model] + [m for m in FALLBACK_MODELS if m != self.model]
         
         last_exception = None
@@ -119,7 +119,12 @@ class GeminiStudyBuddy:
                 err_msg = str(e).lower()
                 if "404" in err_msg or "not found" in err_msg:
                     last_exception = e
-                    continue # Try next fallback model
+                    continue # Try next valid fallback model
+                elif "429" in err_msg or "quota" in err_msg or "resource_exhausted" in err_msg:
+                    raise Exception(
+                        "⏳ **Free Tier Cooldown**: Google Gemini API free tier rate limit reached. "
+                        "Please wait 20-30 seconds before sending your next message!"
+                    )
                 else:
                     raise e
         
