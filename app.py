@@ -45,9 +45,9 @@ api_key = st.sidebar.text_input("🔑 Google Gemini API Key:", value=default_api
 # Selected Model Selection
 model_choice = st.sidebar.selectbox(
     "🤖 Brain Model:",
-    ["gemini-1.5-flash", "gemini-1.5-pro", "gemini-2.5-flash"],
+    ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"],
     index=0,
-    help="Select which AI model you'd like to talk to. Flash models are quick; Pro model is extra detailed."
+    help="Select which AI model to use. 3.6 Flash is fast and capable. Lite models use less quota."
 )
 
 # Study Persona Selection

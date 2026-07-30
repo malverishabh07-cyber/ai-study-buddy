@@ -60,10 +60,10 @@ STUDY_PERSONAS = {
     )
 }
 
-FALLBACK_MODELS = ["gemini-1.5-flash", "gemini-1.5-pro", "gemini-2.5-flash"]
+FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 
 class GeminiStudyBuddy:
-    def __init__(self, api_key: str, model: str = "gemini-1.5-flash"):
+    def __init__(self, api_key: str, model: str = "gemini-3.6-flash"):
         self.api_key = api_key
         self.model = model
         self.client = OpenAI(
