@@ -100,7 +100,3 @@ Streamlit will display a local address in your terminal, usually `http://localho
 ## 📌 Repository
 
 [View AI Study Buddy on GitHub](https://github.com/malverishabh07-cyber/ai-study-buddy)
-
----
-
-<sub>Portfolio: <a href="https://synapz-mindflow.lovable.app">Synapz Mindflow</a></sub>
