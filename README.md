@@ -97,14 +97,10 @@ streamlit run app.py
 
 Streamlit will display a local address in your terminal, usually `http://localhost:8501`.
 
-## 🌐 Featured Project
-
-Explore **Synapz Mindflow**, another project in the portfolio:
-
-[![Open Synapz Mindflow](https://img.shields.io/badge/Live%20App-Synapz%20Mindflow-7C3AED?style=for-the-badge&logo=vercel&logoColor=white)](https://synapz-mindflow.lovable.app)
-
-This is a separate featured project, not a hosted deployment of AI Study Buddy.
-
 ## 📌 Repository
 
 [View AI Study Buddy on GitHub](https://github.com/malverishabh07-cyber/ai-study-buddy)
+
+---
+
+<sub>Portfolio: <a href="https://synapz-mindflow.lovable.app">Synapz Mindflow</a></sub>
