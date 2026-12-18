@@ -1,66 +1,110 @@
 # 🎓 AI Study Buddy
 
-AI Study Buddy is a modern, responsive, and beginner-friendly study assistant web application built with **Streamlit** and powered by **Google Gemini** models using the OpenAI-compatible chat SDK.
+> **Learn with clarity. Stay focused. Make progress.**  
+> An AI-powered study companion built with Streamlit and Google Gemini.
 
-It is designed to help students learn effectively, manage focus times, and beat study resistance/procrastination using scientific methods.
-
-## ✨ Features
-
-1. **💬 Study Chat Room (ChatGPT Style)**:
-   - Modern chat bubbles with streaming response generation.
-   - **Socratic Tutor**: Guides you with questions rather than giving direct answers.
-   - **ELI5 Mode**: Simplifies complex terms into child-friendly analogies.
-   - **Exam Prep Coach**: Quizzes you on any subject, scores your responses, and gives feedback.
-   - **Code Companion**: Helps you design, code, debug, and learn best practices.
-   - **Summarizer & Concept Mapper**: Generates summary points and ASCII mind maps.
-2. **⏱️ Sidebar Focus Pomodoro**:
-   - A non-blocking, smooth Javascript-based Pomodoro timer directly inside the sidebar.
-   - Custom work (25m) and break (5m) settings with sound notifications when completed.
-3. **🚨 Anti-Procrastination Hub**:
-   - **The Panic Button**: Generates rapid, low-resistance micro-challenges and motivational quotes to get you started in under 5 minutes.
-   - **AI Task Shredder**: Input any overwhelming task (e.g. "Study for Biology midterm") and let Gemini break it down into 3-5 ridiculously simple baby steps (lowering activation energy).
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.8+" />
+  <img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Google-Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Google Gemini" />
+</p>
 
 ---
 
-## 🛠️ Setup & Installation
+## ✨ Overview
 
-### Prerequisite: Python
-Make sure you have Python 3.8 or higher installed on your computer.
+AI Study Buddy is a student-focused assistant designed to make studying more interactive and manageable. It combines AI-powered learning support with focus tools and small, practical steps to help overcome procrastination.
 
-### Step 1: Clone or Open Project Directory
-Navigate to the project directory:
+## 🚀 Features
+
+### 🤖 AI Study Chat
+- **Socratic Tutor:** Learn through guided questions.
+- **ELI5 Mode:** Break down complex concepts using simple explanations and analogies.
+- **Exam Prep Coach:** Practise questions and get feedback.
+- **Code Companion:** Get help understanding, designing, and debugging code.
+- **Summaries & Concept Maps:** Turn topics into concise notes and text-based mind maps.
+
+### ⏱️ Focus & Productivity
+- **Pomodoro Timer:** Adjustable focus and break durations with sound notifications.
+- **Anti-Procrastination Hub:** Get quick challenges and motivational prompts to begin.
+- **AI Task Shredder:** Break overwhelming tasks into smaller, actionable steps.
+
+### 🎨 Personalisation
+- Switch between study-friendly interface themes.
+- Enter your Gemini API key through the app sidebar or configure it through Streamlit secrets or an environment variable.
+
+## 🧰 Tech Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Python | Application logic |
+| Streamlit | Web application interface |
+| Google Gemini | AI-powered study assistance |
+| OpenAI Python SDK | Gemini-compatible chat API integration |
+| JavaScript | Embedded focus timer interactions |
+| python-dotenv | Local environment configuration |
+
+## ⚙️ Run Locally
+
+### Prerequisites
+- Python 3.8 or later
+- A Google Gemini API key
+
+### 1. Clone the repository
+
 ```bash
-cd "C:\Users\MALVE MITALI\.gemini\antigravity\scratch\ai_study_buddy"
+git clone https://github.com/malverishabh07-cyber/ai-study-buddy.git
+cd ai-study-buddy
 ```
-> [!TIP]
-> If you are using the Antigravity IDE, we highly recommend setting this folder (`C:\Users\MALVE MITALI\.gemini\antigravity\scratch\ai_study_buddy`) as your active workspace.
 
-### Step 2: Install Dependencies
-Install all the required python packages from `requirements.txt`:
+### 2. Create and activate a virtual environment
+
+**Windows**
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+**macOS / Linux**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 3: Set Up Your Gemini API Key
-To query the AI, you need a free Gemini API key.
-1. Visit [Google AI Studio](https://aistudio.google.com/) and click **Get API Key**.
-2. Copy your key.
-3. You can set it in two ways:
-   - **Option A**: Input the key directly inside the app's sidebar when it runs (great for security/quick testing).
-   - **Option B**: Create a `.env` file in the project folder with your key:
-     ```env
-     GEMINI_API_KEY=your_actual_api_key_here
-     ```
+### 4. Configure your Gemini API key
 
----
+You can enter the key in the app sidebar. Alternatively, create a `.env` file in the project root:
 
-## 🚀 Running the Application
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
 
-Launch the Streamlit web application by running:
+You can also provide `GEMINI_API_KEY` through Streamlit secrets.
+
+> **Security:** Never commit your API key or your `.env` file to Git.
+
+### 5. Launch the app
+
 ```bash
 streamlit run app.py
 ```
 
-Streamlit will compile and launch the application in your default web browser (usually at `http://localhost:8501`).
+Streamlit will display a local address in your terminal, usually `http://localhost:8501`.
 
-Enjoy your study sessions! 🎓
+## 🌐 Featured Project
+
+Explore **Synapz Mindflow**, another project in the portfolio:
+
+[![Open Synapz Mindflow](https://img.shields.io/badge/Live%20App-Synapz%20Mindflow-7C3AED?style=for-the-badge&logo=vercel&logoColor=white)](https://synapz-mindflow.lovable.app)
+
+This is a separate featured project, not a hosted deployment of AI Study Buddy.
+
+## 📌 Repository
+
+[View AI Study Buddy on GitHub](https://github.com/malverishabh07-cyber/ai-study-buddy)
